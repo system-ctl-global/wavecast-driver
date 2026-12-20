@@ -1,3 +1,4 @@
 [submodule "Vendor/BlackHole"]
 	path = Vendor/BlackHole
 	url = https://github.com/system-ctl-global/BlackHole.git
+	branch = feat/stereo-multichannel-split
