@@ -36,7 +36,8 @@ PKG_SIGN_IDENTITY="${PKG_SIGN_IDENTITY:-}"
 
 # ── WaveCast-specific defines ────────────────────────────────────────────────
 DRIVER_NAME="WaveCast"
-CHANNELS=${CHANNELS:-16}              # maximum channels (ring size + device UID "WaveCast16ch_UID")
+CHANNELS=16                           # maximum channels: ring size + device UID "WaveCast16ch_UID".
+                                      # Not overridable — another value is a different device to every DAW.
 DEFAULT_CHANNELS=${DEFAULT_CHANNELS:-2}  # active channels on first install; the app switches 2 ↔ 16
                                          # at runtime via the custom device property 'wcch'
 
