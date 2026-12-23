@@ -36,7 +36,11 @@ PKG_SIGN_IDENTITY="${PKG_SIGN_IDENTITY:-}"
 
 # ── WaveCast-specific defines ────────────────────────────────────────────────
 DRIVER_NAME="WaveCast"
-CHANNELS=16
+CHANNELS=16                           # maximum channels: ring size + device UID "WaveCast16ch_UID".
+                                      # Not overridable — another value is a different device to every DAW.
+DEFAULT_CHANNELS=${DEFAULT_CHANNELS:-2}  # active channels on first install; the app switches 2 ↔ 16
+                                         # at runtime via the custom device property 'wcch'
+
 BUNDLE_ID="com.wavecast.driver"
 
 # GPL-3.0 corresponding-source location (§6(d)). The public repo MUST host the
@@ -64,7 +68,7 @@ if [ ! -f "$ICON_FILE" ]; then
 fi
 
 FACTORY_UUID="$(tr -d '[:space:]' < "$UUID_FILE")"
-echo "Driver:  $DRIVER_NAME ${CHANNELS}ch"
+echo "Driver:  $DRIVER_NAME ${CHANNELS}ch max, ${DEFAULT_CHANNELS}ch active by default"
 echo "Bundle:  $BUNDLE_ID"
 echo "UUID:    $FACTORY_UUID"
 echo
@@ -77,7 +81,7 @@ mkdir -p "$BUILD_DIR"
 # kDriver_Name  → box/plugin name baked into the driver binary
 # kDevice_Name  → audio device display name;
 # kPlugIn_BundleID → bundle identifier baked into the driver binary
-# kNumber_Of_Channels → 16 (multichannel bed)
+# kNumber_Of_Channels → max channels (16); kDefault_Channels → active channels on first install
 #
 # CODE_SIGN_IDENTITY="" + CODE_SIGNING_REQUIRED=NO skips Xcode's built-in signing
 # so we can sign with our own identity immediately after the build.
@@ -96,6 +100,7 @@ xcodebuild \
 \$(inherited) \
 DEBUG=0 \
 kNumber_Of_Channels=$CHANNELS \
+kDefault_Channels=$DEFAULT_CHANNELS \
 kPlugIn_BundleID='\"$BUNDLE_ID\"' \
 kDriver_Name='\"$DRIVER_NAME\"' \
 kDevice_Name='\"$DRIVER_NAME\"' \
